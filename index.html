@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Sách lật: Gà Tơ Đi Học</title>
+    <style>
+        body { margin: 0; background: #e0f7fa; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .book { width: 450px; height: 620px; position: relative; perspective: 2000px; }
+        .page { width: 100%; height: 100%; position: absolute; background: white; border-radius: 0 15px 15px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.15); transform-origin: left; transition: transform 0.8s; backface-visibility: hidden; padding: 25px; box-sizing: border-box; display: flex; flex-direction: column; }
+        .page img { width: 100%; height: 350px; object-fit: cover; border-radius: 12px; }
+        h1 { text-align: center; color: #f57f17; font-size: 34px; }
+        h2 { text-align: center; color: #00796b; font-size: 20px; }
+        p { font-size: 15.5px; line-height: 1.6; color: #444; flex-grow: 1; text-align: justify; }
+        .controls { display: flex; justify-content: space-between; margin-top: auto; }
+        button { padding: 10px 20px; background: #4caf50; color: white; border: none; border-radius: 20px; cursor: pointer; font-weight: bold; }
+        .flipped { transform: rotateY(-180deg); }
+    </style>
+</head>
+<body>
+
+<div class="book">
+
+    <div class="page" id="p0" style="z-index:10;">
+        <h1>GÀ TƠ ĐI HỌC</h1>
+        <img src="ga_to_cover.png" alt="Bìa truyện Gà Tơ Đi Học">
+        <p style="text-align:center; color:#f57f17; font-weight:bold;">Câu chuyện về sự tự tin và niềm vui đến trường</p>
+        <div class="controls">
+            <span></span>
+            <button onclick="next(0)">Bắt đầu đọc ➡</button>
+        </div>
+    </div>
+
+    <div class="page" id="p1" style="z-index:9;">
+        <h2>1. Gà tơ bên mẹ</h2>
+        <img src="clean_split_1.png">
+        <p>Ở một nông trại nhỏ yên bình, có chú Gà tơ sống cùng mẹ. Gà tơ ngoan ngoãn nhưng còn hơi nhút nhát.</p>
+        <div class="controls"><button onclick="prev(1)">⬅ Trang bìa</button><button onclick="next(1)">Tiếp theo ➡</button></div>
+    </div>
+
+    <div class="page" id="p2" style="z-index:8;">
+        <h2>2. Ngày đầu đi học</h2>
+        <img src="clean_split_2.png">
+        <p>Một buổi sáng, mẹ bảo Gà tơ chuẩn bị đi học. Gà tơ lo lắng, nép sát vào mẹ vì chưa từng xa nhà.</p>
+        <div class="controls"><button onclick="prev(2)">⬅ Quay lại</button><button onclick="next(2)">Tiếp theo ➡</button></div>
+    </div>
+
+    <div class="page" id="p3" style="z-index:7;">
+        <h2>3. Trên đường đến trường</h2>
+        <img src="clean_split_3.png">
+        <p>Gà tơ theo mẹ đi trên con đường nhỏ. Mọi thứ xung quanh thật mới lạ khiến chú vừa tò mò vừa rụt rè.</p>
+        <div class="controls"><button onclick="prev(3)">⬅ Quay lại</button><button onclick="next(3)">Tiếp theo ➡</button></div>
+    </div>
+
+    <div class="page" id="p4" style="z-index:6;">
+        <h2>4. Lớp học mới</h2>
+        <img src="clean_split_4.png">
+        <p>Đến lớp, Gà tơ nhìn thấy nhiều bạn mới đang vui chơi. Chú đứng nép một bên, chưa dám lại gần.</p>
+        <div class="controls"><button onclick="prev(4)">⬅ Quay lại</button><button onclick="next(4)">Tiếp theo ➡</button></div>
+    </div>
+
+    <div class="page" id="p5" style="z-index:5;">
+        <h2>5. Cô giáo hiền hậu</h2>
+        <img src="clean_split_5.png">
+        <p>Cô giáo mỉm cười dịu dàng và động viên Gà tơ vào lớp. Nhờ vậy, chú cảm thấy yên tâm hơn.</p>
+        <div class="controls"><button onclick="prev(5)">⬅ Quay lại</button><button onclick="next(5)">Tiếp theo ➡</button></div>
+    </div>
+
+    <div class="page" id="p6" style="z-index:4;">
+        <h2>6. Làm quen bạn mới</h2>
+        <img src="clean_split_6.png">
+        <p>Các bạn nhỏ đến rủ Gà tơ cùng chơi. Ban đầu còn ngại, nhưng rồi Gà tơ cũng mỉm cười vui vẻ.</p>
+        <div class="controls"><button onclick="prev(6)">⬅ Quay lại</button><button onclick="next(6)">Tiếp theo ➡</button></div>
+    </div>
+
+    <div class="page" id="p7" style="z-index:3;">
+        <h2>7. Giờ học vui</h2>
+        <img src="clean_split_7.png">
+        <p>Trong giờ học, Gà tơ chăm chú nghe cô giảng bài, học hát, học vẽ và thấy trường học thật thú vị.</p>
+        <div class="controls"><button onclick="prev(7)">⬅ Quay lại</button><button onclick="next(7)">Tiếp theo ➡</button></div>
+    </div>
+
+    <div class="page" id="p8" style="z-index:2;">
+        <h2>8. Tan học</h2>
+        <img src="clean_split_8.png">
+        <p>Cuối buổi học, mẹ đến đón. Gà tơ vui vẻ chạy ra kể với mẹ về ngày học đầu tiên của mình.</p>
+        <div class="controls"><button onclick="prev(8)">⬅ Quay lại</button><button onclick="next(8)">Tiếp theo ➡</button></div>
+    </div>
+
+    <div class="page" id="p9" style="z-index:1;">
+        <h2>9. Gà tơ thích đi học</h2>
+        <img src="clean_split_9.png">
+        <p>Từ đó, Gà tơ không còn sợ đi học nữa. Chú hiểu rằng trường học là nơi có thầy cô, bạn bè và nhiều niềm vui.</p>
+        <div class="controls"><button onclick="prev(9)">⬅ Quay lại</button><button onclick="location.reload()">Đọc lại đầu ↺</button></div>
+    </div>
+
+</div>
+
+<script>
+    function next(n) {
+        const page = document.getElementById("p" + n);
+        page.classList.add("flipped");
+        setTimeout(() => { page.style.zIndex = n; }, 500);
+    }
+
+    function prev(n) {
+        const prevPage = document.getElementById("p" + (n - 1));
+        prevPage.classList.remove("flipped");
+        prevPage.style.zIndex = 10 - n + 1;
+    }
+</script>
+
+</body>
+</html>
